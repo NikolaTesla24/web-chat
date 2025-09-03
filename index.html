@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>چت دو نفره</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-light: #ffffff;
+      --text-light: #000000;
+      --bg-dark: #121212;
+      --text-dark: #ffffff;
+      --chat-bg-light: #f0f0f0;
+      --chat-bg-dark: #1e1e1e;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      padding: 20px;
+      margin: 0;
+      background-color: var(--bg-dark);
+      color: var(--text-dark);
+      transition: all 0.3s ease;
+    }
+
+    body.light-mode {
+      background-color: var(--bg-light);
+      color: var(--text-light);
+    }
+
+    #theme-toggle {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: none;
+      border: none;
+      font-size: 1.2em;
+      cursor: pointer;
+      z-index: 1000;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    
+
+    #welcome {
+      text-align: center;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    #chat-section {
+      display: none;
+    }
+
+    #chat {
+      border: 1px solid #ccc;
+      padding: 10px;
+      height: 300px;
+      overflow-y: scroll;
+      background-color: var(--chat-bg-dark);
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    body.light-mode #chat {
+      background-color: var(--chat-bg-light);
+    }
+
+    input#message {
+      width: 80%;
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    button.send {
+      width: 18%;
+      padding: 10px;
+      border-radius: 5px;
+      background: linear-gradient(to right, #ff512f, #dd2476);
+      color: white;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+
+    button.send:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .about-me {
+      margin-top: 60px;
+      padding: 40px 20px;
+      background: linear-gradient(to right, #1f1c2c, #928dab);
+      text-align: center;
+      color: white;
+    }
+
+    .about-box {
+      max-width: 700px;
+      margin: auto;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+      animation: fadeIn 1.2s ease-out forwards;
+    }
+
+    .about-box img {
+      width: 120px;
+      border-radius: 50%;
+      margin-bottom: 20px;
+      box-shadow: 0 0 12px rgba(255,255,255,0.3);
+      object-fit: cover;
+    }
+
+    .about-box h2 {
+      font-size: 2em;
+      margin-bottom: 15px;
+      text-shadow: 1px 1px 6px rgba(0,0,0,0.5);
+    }
+
+    .about-box p {
+      font-size: 1.1em;
+      line-height: 1.8;
+      margin-bottom: 25px;
+      color: #f0f0f0;
+    }
+
+    .contact-button {
+      display: inline-block;
+      padding: 12px 28px;
+      background: linear-gradient(to right, #ff512f, #dd2476);
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      font-size: 1em;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .contact-button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .about-box h2 {
+        font-size: 1.5em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button id="theme-toggle">🌓</button>
+  <h2>چت دو نفره</h2>
+
+  <p id="welcome"></p>
+
+  <div id="chat-section">
+    <div id="chat"></div>
+    <input id="message" placeholder="پیام بنویس..." />
+    <button class="send" onclick="sendMessage()">ارسال</button>
+  </div>
+
+  <footer class="about-me">
+    <div class="about-box">
+      <img src="Screenshot 2025-08-08 210957.png" alt="Mehdi">
+      <h2>Mehdi</h2>
+      <p>من <strong>مهدی</strong></p>
+      <p>از طراحی سایت برای برندهای لوکس گرفته تا ساخت بازی‌های تعاملی با جلوه‌های بصری خاص، هدف من خلق تجربه‌هایی‌ست که فراتر از انتظار باشن. اگر به دنبال طراحی‌ای هستی که فقط زیبا نباشه، بلکه هویت داشته باشه، خوشحال می‌شم باهات همکاری کنم.</p>
+      <a href="tel:+989934920508" class="contact-button">📞 تماس با من</a>
+    </div>
+  </footer>
+
+  <script>
+    // تغییر حالت تاریک/روشن
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      document.body.classList.toggle("light-mode");
+    });
+
+    // ورود کاربر
+    function login() {
+      const name = document.getElementById("username").value.trim();
+      if (name) {
+        localStorage.setItem("chatUser", name);
+        document.getElementById("login-box").style.display = "none";
+        document.getElementById("chat-section").style.display = "block";
+        document.getElementById("welcome").innerText = `👋 خوش آمدی ${name}`;
+      } else {
+        alert("لطفاً نام کاربری را وارد کنید!");
+      }
+    }
+
+    // بررسی ورود قبلی
+    window.onload = function () {
+      const savedName = localStorage.getItem("chatUser");
+      if (savedName) {
+        document.getElementById("login-box").style.display = "none";
+        document.getElementById("chat-section").style.display = "block";
+        document.getElementById("welcome").innerText = `👋 خوش آمدی ${savedName}`;
+      }
+    };
+
+    // ارسال پیام (نمونه ساده)
+    function sendMessage() {
+      const msg = document.getElementById("message").value.trim();
+      if (msg) {
+        const chat = document.getElementById("chat");
+        const messageElement = document.createElement("div");
+        messageElement.innerHTML = `<strong>شما:</strong> ${msg}`;
+        messageElement.style.marginBottom = "10px";
+        chat.appendChild(messageElement);
+        document.getElementById("message").value = "";
+        chat.scrollTop = chat.scrollHeight;
+      }
+    }
+  </script>
+</body>
+</html>
